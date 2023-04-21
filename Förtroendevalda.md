@@ -1,5 +1,5 @@
 ## Nämnd- och postbeskrivningar
-Under varje nämnd finns en beskrivning för varje nämnd. Varje nämnd har en egen .md fil i mappen ´public/content/fortroendevalda´.
+Under varje nämnd finns en beskrivning för varje nämnd. Varje nämnd har en egen .md fil i mappen `public/content/fortroendevalda`.
 
 ## Mandatperiod
 Sparas i en lista hårdkodad i `components/CommitteeInfo.js`.
