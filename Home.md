@@ -4,4 +4,4 @@ Här hittar du all dokumentation för hur webbsidan fungerar, syftet och hur du 
 
 Viktiga sidor:
 [Skapa och redigera markdownfiler (textinnehåll)](https://github.com/Webbutvecklare-CL/cl-sektionen.se/wiki/Skapa-och-redigera-markdownfiler-(textinneh%C3%A5ll)
-)https://github.com/Webbutvecklare-CL/cl-sektionen.se/wiki/Skapa-och-redigera-markdownfiler-(textinneh%C3%A5ll)
+)
