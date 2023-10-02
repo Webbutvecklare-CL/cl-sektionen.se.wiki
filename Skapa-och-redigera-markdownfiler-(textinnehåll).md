@@ -6,14 +6,14 @@ Tip (2): Det går att skriva in vanlig html kod också, kanske inte alltid funge
 
 # Ändra text
 Säg att du vill ändra [övrigt-texten på kontaktsidan](https://www.cl-sektionen.se/kontakt#:~:text=cl%2Dsektionen.se-,%C3%96vrigt,-F%C3%B6r%20kontaktuppgifter%20till).
-1. Leta upp `public/content/kontakt`. Finns [här](https://github.com/Webbutvecklare-CL/cl-sektionen.se/tree/dev/public/content).
+1. Leta upp `content/kontakt`. Finns [här](https://github.com/Webbutvecklare-CL/cl-sektionen.se/tree/dev/content).
 2. Öppna filen ovrigt.md. 
 3. Ändra den texten du vill ändra på. (Är du i GitHub trycker du på pennan först)
 4. Spara och skicka commit eller pull request till dev-branchen.
 5. Merga dev med main eller be webbansvariga att göra det.
 
 # Lägg till ny text
-1. Leta upp mappen `public/content`. Finns [här](https://github.com/Webbutvecklare-CL/cl-sektionen.se/tree/dev/public/content).
+1. Leta upp mappen `content`. Finns [här](https://github.com/Webbutvecklare-CL/cl-sektionen.se/tree/dev/content).
 2. Gå in i (eller skapa en) mappen för sidan där du vill att texten ska finnas. Namnet på mappen ska vara detsamma som för sidan.
 3. Skapa en fil i markdown-format (sluta på .md). På GitHub använder du eller `Add file`. Namnet ska vara utan åäö och kan lämpligtvis vara samma som första rubriken eller liknande.
 4. I filen för sidan, ex `pages/kontakt`, skriver du in följande längst ned(om det inte redan finns):
