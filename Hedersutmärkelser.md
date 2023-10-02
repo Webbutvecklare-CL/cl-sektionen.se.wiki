@@ -6,13 +6,13 @@ Varje medlem representeras med ett "kort" med bild, namn och år. När användar
 ## Lägga till en medlem
 För att lägga till en hedersmedlem ska du följa nedanstående steg:
 1. Ladda upp en bild på medlemmen i mappen `public/media/img/hedersmedlemmar`. Bilden ska vara 200x200 i webp-format och namnet ska vara `Förnamn_Eternamn`.
-2. Lägg till en text i markdown-format i mappen `public/content/hedersutmarkelser`. Filen ska ha samma namn som bilden, dvs `Förnamn_Eternamn`.
+2. Lägg till en text i markdown-format i mappen `content/hedersutmarkelser`. Filen ska ha samma namn som bilden, dvs `Förnamn_Eternamn`.
 3. Gå in i filen `pages/hedersutmarkelser.js`.
 4. Inuti elementet `<div id="hedersmedlemmar-shelf">` kopiera in följande element `<Hedersmedlem nameId={"Förnamn_Eternamn"} year={20XX} />`
 5. Gör en commit och gör en pull request till main.
 
 # Hedersorden
-Listan på hedersorden sparas i filen `public/content/data/hedersorden.md`. Listan är uppdelad i graderna platina, guld och silver. Under varje grad är det sedan uppdelat efter varje år. Denna filen läses in i getStaticProps och görs om till ett object med strukturen:
+Listan på hedersorden sparas i filen `content/data/hedersorden.md`. Listan är uppdelad i graderna platina, guld och silver. Under varje grad är det sedan uppdelat efter varje år. Denna filen läses in i getStaticProps och görs om till ett object med strukturen:
 ```
 {
   Platina: 
@@ -24,6 +24,6 @@ Listan på hedersorden sparas i filen `public/content/data/hedersorden.md`. List
 Varje år i respektive grad visas i en komponent `<NameList>`.
 
 ## Lägg till medlemmar i hedersorden
-1. Öppna filen `public/content/data/hedersorden.md`
+1. Öppna filen `content/data/hedersorden.md`
 2. Lägg till ett år under varje grad.
 3. Lägg in alla namn under respektive år.
