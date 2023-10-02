@@ -2,7 +2,7 @@
 På sidan för valbara kurser finns en lista med valbara kurser som tidigare studenter har läst eller kurser som KTH har listat som valbara.
 
 ## Lägga till kurser eller kommentarer
-Alla kurser sparas i en .json fil i `public/content/data/courses.json`. Varje kurs har följande struktur:
+Alla kurser sparas i en .json fil i `content/data/courses.json`. Varje kurs har följande struktur:
 ```json
 {
     "specialization": ["teda"],
