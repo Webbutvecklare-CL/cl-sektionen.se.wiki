@@ -1,4 +1,3 @@
-# Web notiser genom Firebase Cloud Messaging
 Notiser är ett bra sätt att se till att våra medlemmar får se nyheter och events. Det finns flera bra instruktioner för hur man implementera detta om man googlar efter "FCM web push" eller dy likt. En väldigt bra tutorial från Firebase är: [Engage users with Firebase Cloud Messaging](https://www.youtube.com/watch?v=P51dI2y7QHA) (Implementationen är lite annorlunda här men ändå snarlik)
 
 ## När används notiser?
