@@ -1,10 +1,11 @@
+# Web notiser genom Firebase Cloud Messaging
+Notiser är ett bra sätt att se till att våra medlemmar får se nyheter och events. Det finns flera bra instruktioner för hur man implementera detta om man googlar efter "FCM web push" eller dy likt. En väldigt bra tutorial från Firebase är: [Engage users with Firebase Cloud Messaging](https://www.youtube.com/watch?v=P51dI2y7QHA) (Implementationen är lite annorlunda här men ändå snarlik)
+
 ## När används notiser?
 Notiser skickas när ett vanligt eller mottagningsinlägg publiceras och om publiceraren valt att skicka en notis. Admin kan även skicka test notiser och inläggs notiser i efterhand från `personalrummet/ntc`. Detta är dock främst för att testa men skulle kunna användas för att skicka en notis ifall någon ville göra det men glömde klicka i det valet när de publicerade.
 
 ## Teknik som används
 För att skicka notiserna används Firebase Cloud Messaging (FCM), läs mer [här](https://firebase.google.com/docs/cloud-messaging/js/client). Notiserna skickas då genom [Web Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API/Best_Practices), för mer information läs [här](https://web.dev/explore/notifications). Detta API:et gör det möjligt att skicka notiser till webbläsare, vilket är viktigt eftersom appen på mobilen är en PWA, dvs en webbläsare utklädd till en app. Detta har fungerat relativt länge på Android men kom nyligen i [iOS 16.4](https://support.apple.com/sv-se/HT213407#:~:text=Notiser%20f%C3%B6r%20webbappar%20har%20lagts%20till%20p%C3%A5%20hemsk%C3%A4rmen.) till iPhones. För att skicka en notis till en enhet krävs en token som är kopplad till enheten, dessa sparas i Firebase Database (Firestore).
-
-Tutorial från Firebase hur man använder FCM: [Engage users with Firebase Cloud Messaging](https://www.youtube.com/watch?v=P51dI2y7QHA) (Implementationen är lite annorlunda här men ändå snarlik)
 
 ## Hur prenumerera användaren på notiser?
 Användaren kan prenumerera på notiser genom att klicka på klockan (`NotificationBell` i /components) som vissas för användaren som inte stängt av den och har möjligheten att få notiser. Krav för att kunna prenumerera på notiser:
