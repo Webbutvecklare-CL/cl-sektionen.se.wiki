@@ -42,7 +42,7 @@ Följaktligen har payload följande struktur:
     title: "Rubriken på notisen",
     body: "Kan vara längre text som syns om man förstora notisen",
     image: "Specificeras om det finns en bild som ska visas under texten",
-    icon: "Stora ikonen som visas bredvid notisen", (På vissa enheter visas även en mindre ikon kallad badge, se nedan)
+    icon: "Stora ikonen som visas bredvid notisen", // (På vissa enheter visas även en mindre ikon kallad badge, se nedan)
     link: "Länk om ett tryck på notisen ska leda någonstans",
   },
 }
