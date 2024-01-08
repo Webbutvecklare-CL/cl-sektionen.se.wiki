@@ -6,7 +6,7 @@ En väldigt bra tutorial från Firebase är: [Engage users with Firebase Cloud M
 Notiser skickas när ett vanligt eller mottagningsinlägg publiceras och om publiceraren valt att skicka en notis. Admin kan även skicka test notiser och inläggs notiser i efterhand från `personalrummet/ntc`. Detta är dock främst för att testa men skulle kunna användas för att skicka en notis ifall någon ville göra det men glömde klicka i det valet när de publicerade.
 
 ## Teknik som används
-För att skicka notiserna används Firebase Cloud Messaging (FCM), läs mer [här](https://firebase.google.com/docs/cloud-messaging/js/client). Notiserna skickas då genom [Web Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API/Best_Practices), för mer information läs [här](https://web.dev/explore/notifications). Detta API:et gör det möjligt att skicka notiser till webbläsare, vilket är viktigt eftersom appen på mobilen är en PWA, dvs en webbläsare utklädd till en app. Detta har fungerat relativt länge på Android men kom nyligen i [iOS 16.4](https://support.apple.com/sv-se/HT213407#:~:text=Notiser%20f%C3%B6r%20webbappar%20har%20lagts%20till%20p%C3%A5%20hemsk%C3%A4rmen.) till iPhones. För att skicka en notis till en enhet krävs en token som är kopplad till enheten, dessa sparas i Firebase Database (Firestore).
+För att skicka notiserna används Firebase Cloud Messaging (FCM), läs mer [här](https://firebase.google.com/docs/cloud-messaging/js/client). Notiserna skickas då genom [Web Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API/Best_Practices), för mer information läs [här](https://web.dev/explore/notifications). Detta API:et gör det möjligt att skicka notiser till webbläsare, vilket är viktigt eftersom appen på mobilen är en PWA, dvs en webbläsare utklädd till en app. Detta har fungerat relativt länge på Android men kom nyligen i [iOS 16.4](https://support.apple.com/sv-se/HT213407#:~:text=Notiser%20f%C3%B6r%20webbappar%20har%20lagts%20till%20p%C3%A5%20hemsk%C3%A4rmen.) till iPhones. För att skicka en notis till en enhet krävs en token som är kopplad till enheten, dessa sparas i Firebase Database (Firestore). När användarens token ska hämtas behövs en nyckel som hämtas från firebase kallad VAPID-key, som hittas under Project Settings > Cloud Messaging > Web Push certificates.
 
 ## Hur prenumerera användaren på notiser?
 Användaren kan prenumerera på notiser genom att klicka på klockan (`NotificationBell` i /components) som vissas för användaren som inte stängt av den och har möjligheten att få notiser. Krav för att kunna prenumerera på notiser:
@@ -14,9 +14,19 @@ Användaren kan prenumerera på notiser genom att klicka på klockan (`Notificat
 * Modern webbläsare på Android
 * Lagt till webbplatsen på startskärmen på en iPhone
 
-När användaren vill prenumerera på notiser måste den först tillåta notiser från webbplatsen. Förfrågan skickas från webbplatsen efter användaren tryckt på en knapp och därefter kommer det upp en ruta där användaren får acceptera eller neka notiser. Om användaren tillåter notiser hämtas en FCM token som används för att identifiera enheten. I Firestore finns en collection "fcmTokens" och ett dokument "all" som har ett nyckel-värde-par för varje token där värdet är användarens token och värdet är användarens inställningar. Exempel på hur dokumentet all ser ut:
+När användaren vill prenumerera på notiser måste den först tillåta notiser från webbplatsen. Förfrågan skickas från webbplatsen efter användaren tryckt på en knapp och därefter kommer det upp en ruta där användaren får acceptera eller neka notiser. Om användaren tillåter notiser hämtas en FCM token som används för att identifiera enheten. I Firestore finns en collection "fcmTokens" och ett dokument "all" som har ett nyckel-värde-par för varje token där nyckeln är användarens token och värdet är användarens inställningar. Exempel på hur all dokumentet all ser ut:
 ```javascript
-dQCV-AFGSHU3PCIipVPtT...: 
+"dQCV-AFGSHU3PCIipVPtT": {
+  enabled: true,
+  lastUpdated: 2023-12-14T08:34:23.246Z,
+  showBell: false,
+  token: "dQCV-AFGSHU3PCIipVPtT",
+  types: {
+    event: true,
+    information: false,
+    mottagning: true
+  }
+}
 ```
 
 För att följa FCM's [Best practices](https://firebase.google.com/docs/cloud-messaging/manage-tokens) och för att se till att användare som vill ha notiser får det gör automatiska uppdateringar av användarens token. Varje gång användaren går in på sidan görs en check ifall den har accepterat notiser men inte har några inställningar sparade i [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) eller det har gått 30 dagar sedan en uppdatering gjordes. Om det inte finns några inställningar sparade eller det gått mer än 30 dagar så hämtas enhetens token och om ny så uppdateras den annars uppdateras bara datumet för senaste uppdateringen. Därefter sparas även token och inställningarna i localStorage.
