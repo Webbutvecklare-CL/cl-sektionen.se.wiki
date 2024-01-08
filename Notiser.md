@@ -29,6 +29,8 @@ När användaren vill prenumerera på notiser måste den först tillåta notiser
 }
 ```
 
+Anledning till varför alla tokens sparas i ett dokument är för att minska antalet reads som behöver göras när notiser skickas, med denna strukturen görs bara en read per notis. Begränsningen är istället hur mycket data som får lagras i ett dokument, vilket är [1 MiB per dokument](https://firebase.google.com/docs/firestore/quotas#:~:text=6%20KiB-,Maximum%20size%20for%20a%20document,-1%20MiB%20(1%2C048%2C576) som i sin tur innebär att 3000 tokens med inställningar kan sparas.
+
 För att följa FCM's [Best practices](https://firebase.google.com/docs/cloud-messaging/manage-tokens) och för att se till att användare som vill ha notiser får det gör automatiska uppdateringar av användarens token. Varje gång användaren går in på sidan görs en check ifall den har accepterat notiser men inte har några inställningar sparade i [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) eller det har gått 30 dagar sedan en uppdatering gjordes. Om det inte finns några inställningar sparade eller det gått mer än 30 dagar så hämtas enhetens token och om ny så uppdateras den annars uppdateras bara datumet för senaste uppdateringen. Därefter sparas även token och inställningarna i localStorage.
 
 För att användare inte ska slippa få notiser från senare mottagningar tas prenumerationer på mottagningsenheter bort efter första oktober. Detta görs enbart via klienten och skulle behöva göras även på servern för att säkerställa att inga obehöriga få notiserna.
