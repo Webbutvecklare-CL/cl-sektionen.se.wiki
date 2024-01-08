@@ -100,5 +100,5 @@ Gå till [Cloud Console API dashboard](https://console.cloud.google.com/apis/das
 
 För att läsa mer dokumentation och instruktioner om implementeringen av frontend och backend tryck på Overview och kolla i menyn till höger.
 
-## Informations ruta
+## Informationsruta
 På sidor som är skyddade med reCAPTCHA ska det finnas information om googles användarvilkor och integritetspolicy. Detta brukar vara en lite blå ruta i högra hörnet. Den kan ersättas genom att skriva in följande css: `.grecaptcha-badge { visibility: hidden; }` men istället måste information läggas till någon annanstans synligt, läs mer [här](https://cloud.google.com/recaptcha-enterprise/docs/faq#id_like_to_hide_the_badge_what_is_allowed).
