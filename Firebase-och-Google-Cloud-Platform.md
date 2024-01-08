@@ -14,6 +14,9 @@ För att hämta filen följ dessa steg:
 
 För att använda denna ska den kopieras in i .env filen till nyckeln `NEXT_PUBLIC_FIREBASE_SERVICE_ACCOUNT`. Tänk på att göra om json filen till en sträng.
 
+### Begräsningar
+Gratisversionen av Firebase erbjuder generösa gränser för mängd förfrågningar och data som får göras och lagras, [gränser för Firestore](https://firebase.google.com/docs/firestore/quotas). Tänk på att försöka minimera mängden förfrågningar som görs när sidan genereras, laddas eller revalidatear. När dokument hämtas räknas varje dokument som en read. Ibland kan det därför vara bättre att lagra all data i ett dokument, som exempelvis [fcmTokens](https://github.com/Webbutvecklare-CL/cl-sektionen.se/wiki/Notiser#hur-prenumerera-anv%C3%A4ndaren-p%C3%A5-notiser).
+
 ## Google Cloud Console
 Ibland behöver man ändra inställningar för vissa tjänster, aktivera API:er m.m. Detta gör man i [Google Cloud Console](https://console.cloud.google.com/). Viktigt är att ha koll på vilket projekt man arbetar i. Sektionen har två projekt "cl-sektionen" och "cl-sektionen-test". Den andra används för att testa funktioner innan de publiceras på den "vanliga" webbplatsen.
 
